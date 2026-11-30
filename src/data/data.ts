@@ -44,7 +44,7 @@ export const marqueeItems = [
         label: "Dealership Photography",
     },
     {
-        label: "Auto Photography",
+        label: "Wall Art, Clothing, Merchandise",
     },
     {
         label: "Content Creation",

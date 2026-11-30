@@ -1,10 +1,18 @@
-import React from "react";
+"use client";
+import React, { useState } from "react";
 import Title from "./Title";
 import Divider from "./Divider";
 import { faqItems } from "@/data/data";
 import { RiArrowDropDownLine, RiArrowDropUpLine } from "@remixicon/react";
 
 const FaqSec = () => {
+        const [openId, setOpenId] = useState<null | string | number>(
+            faqItems[0]?.id ?? null 
+        );
+        const handleClick = (id: number) => {
+            setOpenId(openId === id ? null : id);
+        };
+
     return (
         <div className="container">
             {/* Title */}
@@ -12,20 +20,30 @@ const FaqSec = () => {
             {/* Divider */}
             <Divider />
             {/* wrapper */}
-            <div className="">
+            <div className="grid lg:grid-cols-2 lg:items-start gap-4">
                 {faqItems.map((item) => (
-                    <div className="" key={item.id}>
+                    <div className="border border-b-neutral-800" key={item.id}>
                         {/* Title */}
-                        <div className="">
-                            <h3 className="">{item.title}</h3>
-                            <button className="">
-                                <RiArrowDropDownLine size={30} />
-                                <RiArrowDropUpLine size={30} />
+                        <div className="flex items-center justify-between px-5 py-8 gap-8">
+                            <h3 className="text-xl uppercase">{item.title}</h3>
+                            <button 
+                                className="w-[52px] h-[52px] border rounded-full flex items-center justify-center aspect-square hover:bg-neutral-700 transition-colors border-neutral-800" 
+                                onClick={() => handleClick(item.id)}
+                            >
+                                {openId === item.id ? (
+                                    <RiArrowDropDownLine size={30} />
+                                ) : (
+                                    <RiArrowDropUpLine size={30} />
+                                )}
                             </button>
                         </div>
                         {/* Text */}
-                        <div className="">
-                            <p className="">{item.text}</p>
+                        <div 
+                            className={`max-h-0 overflow-y-hidden transition-all duration-300 ease-in-out ${
+                                openId === item.id ? "max-h-96" : ""
+                            }`}
+                        >
+                            <p className="px-5 pb-8">{item.text}</p>
                         </div>
                     </div>
                 ))}

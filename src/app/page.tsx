@@ -4,6 +4,7 @@ import AboutSec from "./home-sections/AboutSec"
 import ServicesSec from "./home-sections/ServicesSec"
 import PortfolioSec from "./home-sections/PortfolioSec"
 import FaqSec from "@/components/FaqSec"
+import TestimonialsCard from "@/components/TestimonialsCard"
 
 const Home = () => {
   return (
@@ -15,6 +16,11 @@ const Home = () => {
       {/* FAQ section  */}
       <section className="section">
         <FaqSec />
+      </section>
+
+      {/* Testimonials section  */}
+      <section className="section">
+        <TestimonialsCard />
       </section>
     </>
   )
