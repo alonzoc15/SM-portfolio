@@ -27,16 +27,19 @@ const AboutSec = () => {
                 {/* Wrapper */}
                 <div className="grid gap-4 lg:grid-cols-2 lg:items-center">
                     {/* banner */}
-                    <figure>
+                    <motion.figure variants={fadeInUp}>
                         <Image
                             src="/images/about-page-picture.jpeg"
                             alt="banner" 
                             width={783} 
                             height={710} 
                         />
-                    </figure>
+                    </motion.figure>
                     {/* content */}
-                    <div className="border border-neutral-900 p-6 rounded-2xl mt-5">
+                    <motion.div 
+                        variants={fadeInUp} 
+                        className="border border-neutral-900 p-6 rounded-2xl mt-5"
+                    >
                         {/* wrapper */}
                         <div>
                             <h3 className="flex items-center gap-2 text-xl font-semibold lg:text-3xl my-3">
@@ -104,7 +107,7 @@ const AboutSec = () => {
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </motion.div>
                 </div>
             </motion.div>
         </section>

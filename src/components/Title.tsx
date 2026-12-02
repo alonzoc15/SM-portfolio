@@ -5,7 +5,7 @@ import { RiArrowRightLongLine } from '@remixicon/react';
 
 //import motion
 import { motion } from "motion/react"
-import { staggerContainer, fadeInUp } from "@/motion/animations"
+import { fadeIn, fadeInUp } from "@/motion/animations"
 
 interface TitleProps {
     subtitle: string;
@@ -17,18 +17,18 @@ const Title = ({subtitle, title, link}: TitleProps) => {
     return (
         <div className="flex items-center justify-between flex-wrap gap-7">
             <div>
-                <p className="subtitle">{subtitle}</p>
-                <h2>{title}</h2>
+                <motion.p variants={fadeInUp} className="subtitle">{subtitle}</motion.p>
+                <motion.h2 variants={fadeInUp}>{title}</motion.h2>
             </div>
             {link && (
-            <button>
+            <motion.button variants={fadeInUp}>
                 <Link href="" className="primary-btn flex item-center gap-2">
                     {link}
                     <span>
                         <RiArrowRightLongLine size={20} />
                     </span>
                 </Link>
-            </button>
+            </motion.button>
             )}
         </div>
         
