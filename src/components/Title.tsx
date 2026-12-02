@@ -1,6 +1,11 @@
+"use client"
 import React from 'react'
 import Link from "next/link"
 import { RiArrowRightLongLine } from '@remixicon/react';
+
+//import motion
+import { motion } from "motion/react"
+import { staggerContainer, fadeInUp } from "@/motion/animations"
 
 interface TitleProps {
     subtitle: string;

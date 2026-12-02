@@ -1,15 +1,25 @@
+"use client"
 import React from 'react';
 import Title from '@/components/Title';
 import Divider from '@/components/Divider';
 import SocialIcons from '@/components/SocialIcons';
 import Image from "next/image"
 import Link from "next/link"
-// import { ImageConfigContext } from 'next/dist/shared/lib/image-config-context.shared-runtime';
+
+//import motion
+import { motion } from "motion/react"
+import { staggerContainer, fadeInUp } from "@/motion/animations"
 
 const AboutSec = () => {
     return (
         <section className="section">
-            <div className="container">
+            <motion.div 
+                variants={staggerContainer} 
+                initial="hidden" 
+                whileInView="show" 
+                viewport={{ once: true }} 
+                className="container"
+            >
                 {/* Title */}
                 <Title subtitle="About" title="I am Alonzo" link="Know More"/>
                 {/* Divider */}
@@ -96,7 +106,7 @@ const AboutSec = () => {
                         </div>
                     </div>
                 </div>
-            </div>
+            </motion.div>
         </section>
     )
 }

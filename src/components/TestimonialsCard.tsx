@@ -52,6 +52,11 @@ const TestimonialsCard = () => {
                         slidesPerView: 2.5,
                     },
                 }}
+                autoplay={{
+                    delay: 3000,
+                    pauseOnMouseEnter: true,
+                    disableOnInteraction: false,
+                }}
             >
                 {testimonialItems.map((item) => (
                     <SwiperSlide key={item.id}>

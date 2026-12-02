@@ -1,20 +1,35 @@
+"use client"
 import React from 'react'
 import Image from 'next/image'
 import Button from '@/components/button'
 import MarqueeSec from '@/components/MarqueeSec'
 
+//import motion
+import { motion } from "motion/react"
+import { staggerContainer, fadeInUp } from "@/motion/animations"
+
 const HeroSec = () => {
     return (
         <section>
-            <div>
+            <motion.div 
+                variants={staggerContainer} 
+                initial="hidden" 
+                whileInView="show" 
+                viewport={{ once: true }}
+                >
                 {/* content */}
-                <div className="container grid lg:grid-cols-3 lg:items-center">
+                <div className="container grid lg:grid-cols-3 lg:items-center max-lg:my-10">
                         {/* Title */}
                             <div>
-                                <p className="subtitle">Stunning Photography by</p>
-                                <h1 className="text-[40px] sm:text-5xl md:text-6xl font-semibold">
-                                        STay In Your Lane Media
-                                </h1>
+                                <motion.p variants={fadeInUp} className="subtitle">
+                                    Stunning Photography by
+                                </motion.p>
+                                <motion.h1 
+                                    variants={fadeInUp} 
+                                    className="text-[40px] sm:text-5xl md:text-6xl font-semibold"
+                                >
+                                    STay In Your Lane Media
+                                </motion.h1>
                             </div>
                         {/* shape */}
                         <div className="max-lg:hidden">
@@ -26,15 +41,15 @@ const HeroSec = () => {
                             />
                         </div>
                         {/* Title 2 */}
-                        <div>
+                        <motion.div variants={fadeInUp}>
                             <Button label="Let's"/>
                             <h2>Work Together</h2>
-                        </div>
+                        </motion.div>
                 </div>
                 {/* marquee */}
                 <MarqueeSec />
                 {/* banner */}
-                <figure className="containter">
+                <motion.figure variants={fadeInUp} className="container">
                     <Image 
                         src="/images/hero-banner.png"
                         alt="hero banner"
@@ -43,8 +58,8 @@ const HeroSec = () => {
                         priority
                         className="w-full h-full object-cover"
                     />
-                </figure>
-            </div>
+                </motion.figure>
+            </motion.div>
         </section>
     )
 }
