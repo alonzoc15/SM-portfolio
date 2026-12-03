@@ -5,6 +5,10 @@ import Divider from "./Divider";
 import { faqItems } from "@/data/data";
 import { RiArrowDropDownLine, RiArrowDropUpLine } from "@remixicon/react";
 
+//import motion
+import { motion } from "motion/react"
+import { staggerContainer, fadeInUp } from "@/motion/animations";
+
 const FaqSec = () => {
         const [openId, setOpenId] = useState<null | string | number>(
             faqItems[0]?.id ?? null 
@@ -14,7 +18,13 @@ const FaqSec = () => {
         };
 
     return (
-        <div className="container">
+        <motion.div 
+            variants={staggerContainer} 
+            initial="hidden" 
+            whileInView="show" 
+            viewport={{ once: true }} 
+            className="container"
+        >
             {/* Title */}
             <Title subtitle="FAQ's" title="Frequently Asked Questions"/>
             {/* Divider */}
@@ -22,7 +32,11 @@ const FaqSec = () => {
             {/* wrapper */}
             <div className="grid lg:grid-cols-2 lg:items-start gap-4">
                 {faqItems.map((item) => (
-                    <div className="border border-b-neutral-800" key={item.id}>
+                    <motion.div 
+                        variants={fadeInUp} 
+                        className="border border-b-neutral-800" 
+                        key={item.id}
+                    >
                         {/* Title */}
                         <div className="flex items-center justify-between px-5 py-8 gap-8">
                             <h3 className="text-xl uppercase">{item.title}</h3>
@@ -45,10 +59,10 @@ const FaqSec = () => {
                         >
                             <p className="px-5 pb-8">{item.text}</p>
                         </div>
-                    </div>
+                    </motion.div>
                 ))}
             </div>
-        </div>
+        </motion.div>
     )
 }
 

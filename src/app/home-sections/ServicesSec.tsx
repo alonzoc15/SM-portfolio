@@ -1,3 +1,4 @@
+"use client"
 import React from "react";
 import Title from "@/components/Title";
 import Divider from "@/components/Divider"
@@ -5,10 +6,20 @@ import Image from "next/image"
 import { servicesHighlights } from "@/data/data"
 import ServicesCard from "@/components/ServicesCard";
 
+//import motion
+import { motion } from "motion/react"
+import { fadeInUp, staggerContainer  } from "@/motion/animations";
+
 const ServicesSec = () => {
     return (
         <section className="section">
-            <div className="container">
+            <motion.div 
+                variants={staggerContainer} 
+                initial="hidden" 
+                whileInView="show" 
+                viewport={{once: true}} 
+                className="container"
+            >
                 {/* Title */}
                 <Title 
                     subtitle="Services" 
@@ -20,7 +31,7 @@ const ServicesSec = () => {
                 {/* Wrapper */}
                 <div className="grid gap-[50px] lg:grid-cols-2">
                     {/* Banner */}
-                    <figure className="lg:order-1">
+                    <motion.figure variants={fadeInUp} className="lg:order-1">
                         <Image 
                             src="/images/IMG_1009.png" 
                             alt="banner" 
@@ -28,36 +39,39 @@ const ServicesSec = () => {
                             height={625} 
                             className="rounded-t-xl rounded-b-4xl"
                         />
-                    </figure>
+                    </motion.figure>
                     {/* Content */}
                     <div className="grid gap-14">
                         <div>
-                            <h2>Automotive Photography</h2>
-                            <p className="my-5 max-w-[570px]">
+                            <motion.h2 variants={fadeInUp}>Automotive Photography</motion.h2>
+                            <motion.p variants={fadeInUp} className="my-5 max-w-[570px]">
                                 Our event photography service is dedicated to capturing 
                                 the magic of your special occasions. Whether it's a wedding, 
                                 corporate event, or milestone celebration, we're there to 
                                 document every heartfelt moment. We blend into the background, 
                                 ensuring natural and candid shots that reflect the emotions of 
                                 the day.
-                            </p>
+                            </motion.p>
                         </div>
 
                         <div>
-                            <p className="font-medium text-white mb-5 text-xl">
+                            <motion.p 
+                                variants={fadeInUp} 
+                                className="font-medium text-white mb-5 text-xl"
+                            >
                                 Service Highlights
-                            </p>
+                            </motion.p>
                             {/* Card wrapper */}
-                            <div className="grid gap-2">
+                            <motion.div variants={staggerContainer} className="grid gap-2">
                                 {servicesHighlights.map((item) => (
                                     //card
                                     <ServicesCard key={item.id} label={item.label} />
                                 ))}
-                            </div>
+                            </motion.div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </motion.div>
         </section>
     )
 }

@@ -1,7 +1,12 @@
+"use client"
 import React from 'react'
 import Image from "next/image"
 import Link from 'next/link'
 import { RiArrowRightUpLongLine } from '@remixicon/react'
+
+//import motion
+import { motion } from "motion/react"
+import { fadeInUp } from '@/motion/animations'
 
 interface cardProps {
     img: string,
@@ -11,7 +16,7 @@ interface cardProps {
 
 const PortfolioCard = ({img, title, date}:cardProps) => {
     return (
-        <div>
+        <motion.div variants={fadeInUp}>
             {/* Card image */}
             <figure className="mb-5">
                 <Image 
@@ -38,7 +43,7 @@ const PortfolioCard = ({img, title, date}:cardProps) => {
                 </span>
                 </Link>
             </div>
-        </div>
+        </motion.div>
     )
 }
 
